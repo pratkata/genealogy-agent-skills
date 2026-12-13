@@ -15,11 +15,16 @@
     "gd"
   ],
   "starter_status": "seed_only",
-  "last_reviewed": "2026-10-17",
+  "last_reviewed": "2026-12-13",
   "search_terms": [
     "record office",
     "parish register",
     "civil registration",
+    "registration district",
+    "shire",
+    "burgh",
+    "quoad sacra",
+    "sheriff court",
     "probate",
     "archive catalogue"
   ],
@@ -29,7 +34,7 @@
     "Follow the event locality to parish, local archive and civil registration holdings."
   ],
   "jurisdiction_questions": [
-    "Which nation and historical county apply?",
+    "Which nation and historic county (shire) apply, and for Scotland did the event fall in post-1855 Statutory Registration Districts, a burgh, Sheriff Court district, or a Quoad Omnia / Quoad Sacra parish?",
     "For Irish events, what was the jurisdiction at the event date and who holds the records now?"
   ],
   "query_templates": [
@@ -103,6 +108,87 @@
       },
       "service_notice": null,
       "fallback": "Follow the institution’s official directory or contact page; record inaccessible separately from no match."
+    },
+    {
+      "id": "GB-FREEBMD",
+      "name": "FreeBMD",
+      "kind": "catalogue",
+      "url": "https://www.freebmd.org.uk/",
+      "purpose": "Search free volunteer transcriptions of the England and Wales civil registration index (1837 onwards) to obtain GRO references.",
+      "record_families": [
+        "civil"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public index; order original certificates or PDF images from the General Register Office using the reference.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.freebmd.org.uk/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Cross-check the General Register Office (GRO) online index when coverage is incomplete."
+    },
+    {
+      "id": "GB-FREEREG",
+      "name": "FreeREG",
+      "kind": "catalogue",
+      "url": "https://www.freereg.org.uk/",
+      "purpose": "Search free volunteer transcriptions of UK parish registers and non-conformist records.",
+      "record_families": [
+        "religious"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public index; verify entries against original county record office or parish images.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.freereg.org.uk/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Inspect county record office parish collections and FamilySearch catalogues."
+    },
+    {
+      "id": "GB-FREECEN",
+      "name": "FreeCEN",
+      "kind": "catalogue",
+      "url": "https://www.freecen.org.uk/",
+      "purpose": "Search free 1841 to 1891 census transcriptions for Great Britain.",
+      "record_families": [
+        "household"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public index; confirm details against original census enumerator images.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.freecen.org.uk/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Use The National Archives / National Records of Scotland / FamilySearch census collections where county coverage is partial."
+    },
+    {
+      "id": "GB-NLS-MAPS",
+      "name": "National Library of Scotland - Historical Maps",
+      "kind": "digital_library",
+      "url": "https://maps.nls.uk/",
+      "purpose": "Consult high-resolution georeferenced Ordnance Survey and parish boundary maps across Scotland, England, Wales and Ireland.",
+      "record_families": [
+        "institutional",
+        "legal"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public access for research and locality boundary verification.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://maps.nls.uk/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Consult local archive tithe and estate map holdings."
     }
   ],
   "limits": [

@@ -14,11 +14,14 @@
     "ga"
   ],
   "starter_status": "seed_only",
-  "last_reviewed": "2026-10-17",
+  "last_reviewed": "2026-12-13",
   "search_terms": [
     "townland",
     "civil parish",
-    "registration district",
+    "poor law union",
+    "superintendent registrar district",
+    "barony",
+    "district electoral division",
     "parish register",
     "valuation"
   ],
@@ -29,6 +32,7 @@
   ],
   "jurisdiction_questions": [
     "Does the place fall in present-day Northern Ireland? Also load GB where relevant.",
+    "How do the civil parish, Catholic parish, barony, and Poor Law Union / Superintendent Registrar's District overlap (including county-line straddling)?",
     "Which surviving register or substitute addresses the question?"
   ],
   "query_templates": [
@@ -84,6 +88,68 @@
         "fallback_url": "https://nationalarchives.ie/genealogy-website/8790-2/"
       },
       "fallback": "Follow the institution’s official directory or contact page; record inaccessible separately from no match."
+    },
+    {
+      "id": "IE-NLI-REGISTERS",
+      "name": "National Library of Ireland - Catholic Parish Registers",
+      "kind": "digital_library",
+      "url": "https://registers.nli.ie/",
+      "purpose": "Browse free digitized microfilm images of Catholic parish baptism and marriage registers (mostly up to 1880).",
+      "record_families": [
+        "religious"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free online browsing by parish; browse page images directly when transcripts omit details.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://registers.nli.ie/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Verify parish boundaries and check diocesan offices or RootsIreland/PRONI when microfilm gaps exist."
+    },
+    {
+      "id": "IE-ASKABOUTIRELAND",
+      "name": "AskAboutIreland - Griffith's Valuation",
+      "kind": "catalogue",
+      "url": "https://www.askaboutireland.ie/griffith-valuation/",
+      "purpose": "Search Primary Valuation printed schedules and Ordnance Survey map overlays across Ireland (1847 to 1864).",
+      "record_families": [
+        "household",
+        "legal"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public access provided by Irish public libraries.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.askaboutireland.ie/griffith-valuation/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Check cancelled land books at the Valuation Office / PRONI for post-valuation tenant changes."
+    },
+    {
+      "id": "IE-TOWNLANDS",
+      "name": "Townlands.ie",
+      "kind": "directory",
+      "url": "https://www.townlands.ie/",
+      "purpose": "Crosswalk townlands to civil parishes, baronies, electoral divisions and Poor Law Unions using OpenStreetMap data.",
+      "record_families": [
+        "civil",
+        "household"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free community-maintained geographical index; cross-check against official Logainm.ie and Ordnance Survey records.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.townlands.ie/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Verify ambiguous townland spellings on Logainm.ie or printed 1851/1901 Townland Indexes."
     }
   ],
   "limits": [

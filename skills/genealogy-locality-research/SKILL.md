@@ -48,3 +48,18 @@ Send country and migration context to origin-source-discovery; creator/jurisdict
 ## Example
 
 A marriage says “Santa Maria” without municipality. Keep candidate parishes and use residence, witnesses and nearby events to narrow them before choosing a repository.
+
+## Master Jurisdiction Profile and Regional Mapping
+
+When storing a `jurisdiction_profile` on a `place` entry, map historical boundaries in effect at the event date and keep civil jurisdictions separate from ecclesiastical or community units:
+
+- **11 Master Jurisdiction fields:** `place_as_recorded`, `date_range`, `country_or_sovereign_nation`, `top_level_division`, `intermediate_division`, `local_civil_unit`, `ecclesiastical_or_community_unit`, `micro_land_description`, `modern`, `boundary_changes_noted`, and `primary_repositories` (plus `source_citation_id` when grounded in a case source).
+- **Regional hierarchy guide:**
+  - **United States:** State/Territory; County (or Parish in LA, Borough/Census Area in AK); Township/Town/City/Ward and Sec-Twp-Rng or Metes-and-Bounds; Church Parish or Cemetery District.
+  - **Canada:** Province/Territory or former colony; County/District/Census Division; Township/Parish (NB, QC)/Municipality and Lot-Concession (ON) or Sec-Twp-Rng (West); Catholic `Paroisse`, Anglican/Presbyterian Parish, Registration District.
+  - **Ireland:** Province (Ulster, Munster, Leinster, Connacht); County, Poor Law Union (PLU), Superintendent Registrar's District (SRD); Civil Parish, Barony, District Electoral Division (DED), Townland; Catholic Parish, Church of Ireland Parish, Presbyterian Congregation (note civil vs Catholic parish boundary mismatches and PLUs straddling counties).
+  - **Scotland:** Historic County (Shire); Post-1855 Registration District, Sheriff Court District; Civil Parish, Burgh, Island/Estate; Church of Scotland (`Quoad Omnia` / `Quoad Sacra`), Free Church, Catholic Parish.
+  - **India:** Modern State/UT or pre-1947 Presidency / Princely State; District (Zila), Collectorate, Cantonment; Tehsil/Taluk/Mandal, Municipality, Revenue Village (Mauza), Survey/Plot No.; Colonial Diocese/Parish, Temple/Pilgrimage Register, Mosque, Gurdwara, Gotra/Kula.
+  - **Native American (U.S.):** Sovereign Tribal Nation or Confederacy and U.S. State/Territory; BIA Regional Office and BIA Agency; Reservation, Allotment District, Land Cession Area, Indian School/Hospital; Band, Clan, Township/Village, Tribal Enrollment Jurisdiction.
+- **Worked Irish example (fictional case illustration):** Patrick & Mary Brennan, marriage/birth lead ~1865: `place_as_recorded` `"Ballymore, Co. Galway"`; civil hierarchy uses Ballinasloe PLU/SRD -> Ballymore Civil Parish -> Ballymore Townland, while Catholic registers sit in the overlapping Catholic parish on NLI `registers.nli.ie` even when civil and ecclesiastical boundaries do not match.
+
