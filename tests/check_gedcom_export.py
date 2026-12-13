@@ -131,6 +131,87 @@ class Export(unittest.TestCase):
         self.assertTrue(any(line.startswith('3 CONC ') for line in lines))
         self.assertTrue(any(line == '3 CONT second line' for line in lines))
 
+    def test_living_person_without_consent_is_redacted_by_default(self):
+        case = reviewed_case()
+        case['persons'][0]['life_status'] = 'living'
+        case['persons'][0]['is_living'] = True
+        living_path = self.dir / 'living.json'
+        living_path.write_text(json.dumps(case, ensure_ascii=False), encoding='utf-8')
+        run = self.export(case=living_path)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        text = self.out.read_text(encoding='utf-8')
+        self.assertIn('1 NAME Living Individual (Private)', text)
+        self.assertNotIn('Tomé Fictício', text)
+        self.assertNotIn('ABT 1850', text)
+        self.assertNotIn('1 MARR', text)
+        report = json.loads(self.out.with_name('export.ged.loss.json').read_text(encoding='utf-8'))
+        self.assertEqual(report['redacted_living'], ['P-GED-I1'])
+
+    def test_living_person_with_consent_or_private_flag_is_exported(self):
+        case = reviewed_case()
+        case['persons'][0]['life_status'] = 'living'
+        case['persons'][0]['consent_recorded'] = True
+        consent_path = self.dir / 'consent.json'
+        consent_path.write_text(json.dumps(case, ensure_ascii=False), encoding='utf-8')
+        run = self.export(case=consent_path)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn('Tomé Fictício', self.out.read_text(encoding='utf-8'))
+        report = json.loads(self.out.with_name('export.ged.loss.json').read_text(encoding='utf-8'))
+        self.assertEqual(report['redacted_living'], [])
+
+        out2 = self.dir / 'private.ged'
+        del case['persons'][0]['consent_recorded']
+        no_consent_path = self.dir / 'living_private.json'
+        no_consent_path.write_text(json.dumps(case, ensure_ascii=False), encoding='utf-8')
+        run2 = subprocess.run(
+            [sys.executable, str(SCRIPTS / 'gedcom_tools.py'), 'export', str(no_consent_path),
+             '--out', str(out2), '--include-living-private'],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(run2.returncode, 0, run2.stdout + run2.stderr)
+        self.assertIn('Tomé Fictício', out2.read_text(encoding='utf-8'))
+        report2 = json.loads(out2.with_name('private.ged.loss.json').read_text(encoding='utf-8'))
+        self.assertEqual(report2['redacted_living'], [])
+        self.assertTrue(report2['include_living_private'])
+        self.assertIn('P-GED-I1', report2['check_before_sharing'])
+
+    def test_redact_unknown_flag_redacts_unknown_life_status(self):
+        run = self.export('--redact-unknown')
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        text = self.out.read_text(encoding='utf-8')
+        for hidden_name in ('Tomé Fictício', 'Rosa Imaginária', 'Joana Fictícia'):
+            self.assertNotIn(hidden_name, text)
+        report = json.loads(self.out.with_name('export.ged.loss.json').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(report['redacted_living']), ['P-GED-I1', 'P-GED-I2', 'P-GED-I3'])
+        self.assertTrue(report['redact_unknown'])
+
+    def test_unverified_ai_draft_emits_disclosure_note_and_report_warning(self):
+        case = reviewed_case()
+        target_obs = next(o for o in case['observations'] if o['id'] == 'OBS-GED-I1-BIRT-1')
+        target_obs['is_ai_draft'] = True
+        target_obs['human_verified'] = False
+        draft_path = self.dir / 'ai_draft.json'
+        draft_path.write_text(json.dumps(case, ensure_ascii=False), encoding='utf-8')
+        run = self.export(case=draft_path)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        text = self.out.read_text(encoding='utf-8')
+        self.assertIn('AI-generated draft; human verification required', text)
+        report = json.loads(self.out.with_name('export.ged.loss.json').read_text(encoding='utf-8'))
+        self.assertEqual([w['id'] for w in report['ai_draft_warnings']], ['OBS-GED-I1-BIRT-1'])
+
+        target_obs['human_verified'] = True
+        verified_path = self.dir / 'ai_verified.json'
+        verified_path.write_text(json.dumps(case, ensure_ascii=False), encoding='utf-8')
+        out2 = self.dir / 'verified.ged'
+        run2 = subprocess.run(
+            [sys.executable, str(SCRIPTS / 'gedcom_tools.py'), 'export', str(verified_path), '--out', str(out2)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(run2.returncode, 0, run2.stdout + run2.stderr)
+        report2 = json.loads(out2.with_name('verified.ged.loss.json').read_text(encoding='utf-8'))
+        self.assertEqual(report2['ai_draft_warnings'], [])
+        self.assertNotIn('AI-generated draft', out2.read_text(encoding='utf-8'))
+
 
 class Docs(unittest.TestCase):
     def test_docs_describe_export(self):

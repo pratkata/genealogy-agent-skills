@@ -203,6 +203,35 @@
         "label": {
           "type": "string",
           "minLength": 1
+        },
+        "life_status": {
+          "enum": [
+            "living",
+            "deceased",
+            "unknown"
+          ]
+        },
+        "is_living": {
+          "type": "boolean"
+        },
+        "consent_recorded": {
+          "type": "boolean"
+        },
+        "surname_variants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "audit_flagged": {
+          "type": "boolean"
+        },
+        "last_audited": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -337,6 +366,53 @@
         },
         "candidates": {
           "type": "array"
+        },
+        "jurisdiction_profile": {
+          "type": "object",
+          "properties": {
+            "place_as_recorded": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date_range": {
+              "type": "string"
+            },
+            "country_or_sovereign_nation": {
+              "type": "string"
+            },
+            "top_level_division": {
+              "type": "string"
+            },
+            "intermediate_division": {
+              "type": "string"
+            },
+            "local_civil_unit": {
+              "type": "string"
+            },
+            "ecclesiastical_or_community_unit": {
+              "type": "string"
+            },
+            "micro_land_description": {
+              "type": "string"
+            },
+            "modern": {
+              "type": "string"
+            },
+            "boundary_changes_noted": {
+              "type": "string"
+            },
+            "primary_repositories": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "source_citation_id": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
         }
       },
       "required": [
@@ -360,6 +436,7 @@
           "enum": [
             "image",
             "original",
+            "derivative",
             "index",
             "transcription",
             "translation",
@@ -391,6 +468,24 @@
           "uniqueItems": true
         },
         "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contributed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "informed_use": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sharing_restrictions": {
           "type": [
             "string",
             "null"
@@ -490,6 +585,18 @@
         },
         "reading_method": {
           "$ref": "#/$defs/reading_method"
+        },
+        "is_ai_draft": {
+          "type": "boolean"
+        },
+        "human_verified": {
+          "type": "boolean"
+        },
+        "verified_on": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -639,6 +746,14 @@
             "unresolved",
             "rejected",
             "superseded"
+          ]
+        },
+        "certainty_level": {
+          "enum": [
+            "proven",
+            "probable",
+            "possible",
+            "disproven"
           ]
         },
         "observation_ids": {

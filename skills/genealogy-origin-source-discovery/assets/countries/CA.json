@@ -11,13 +11,16 @@
     "fr"
   ],
   "starter_status": "seed_only",
-  "last_reviewed": "2026-10-17",
+  "last_reviewed": "2026-12-13",
   "search_terms": [
     "provincial archives",
     "archives provinciales",
     "vital statistics",
     "registres paroissiaux",
-    "recensement"
+    "recensement",
+    "lot and concession",
+    "paroisse",
+    "census division"
   ],
   "first_steps": [
     "Identify the province/territory and locality at the event date.",
@@ -25,8 +28,8 @@
     "Discover provincial, local and religious custodians for the specific event."
   ],
   "jurisdiction_questions": [
-    "Which former colony, province or territory created the record?",
-    "Are the relevant finding aids in French, English or another community language?"
+    "Which former colony (Lower/Upper Canada, Canada East/West), province or territory created the record?",
+    "Do local records follow Catholic paroisse, civil parish, township/county, or lot-and-concession / Sec-Twp-Rng units, and in French, English or another community language?"
   ],
   "query_templates": [
     "{place} {region} provincial archives genealogy {period}",
@@ -75,6 +78,73 @@
       },
       "service_notice": null,
       "fallback": "Follow the institution’s official directory or contact page; record inaccessible separately from no match."
+    },
+    {
+      "id": "CA-BANQ",
+      "name": "Bibliothèque et Archives nationales du Québec (BAnQ)",
+      "kind": "repository",
+      "url": "https://www.banq.qc.ca/",
+      "purpose": "Locate Quebec civil status registers, notarial acts, directories and historical press via BAnQ Numérique.",
+      "record_families": [
+        "civil",
+        "religious",
+        "legal",
+        "press"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public access for digitized collections; check catalogue terms for unindexed registers.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.banq.qc.ca/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Consult regional BAnQ centers or municipal and diocesan archives."
+    },
+    {
+      "id": "CA-ARCHIVES-ON",
+      "name": "Archives of Ontario",
+      "kind": "repository",
+      "url": "https://www.archives.gov.on.ca/",
+      "purpose": "Access Ontario vital registration guides, land records, estate files and immigration schedules.",
+      "record_families": [
+        "civil",
+        "legal",
+        "migration"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public reading guides and selected digitized indexes; vital images often cross-hosted.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.archives.gov.on.ca/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Use county land registry offices and Ontario Genealogical Society finding aids."
+    },
+    {
+      "id": "CA-CANADIANA",
+      "name": "Canadiana / Héritage (CRKN)",
+      "kind": "digital_library",
+      "url": "https://www.canadiana.ca/",
+      "purpose": "Browse microfilmed Canadian directories, Indian Affairs files, parish registers and historical newspapers.",
+      "record_families": [
+        "press",
+        "institutional",
+        "legal"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public access provided by the Canadian Research Knowledge Network.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.canadiana.ca/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Cross-check microfilm reel numbers against Library and Archives Canada catalogue descriptions."
     }
   ],
   "limits": [

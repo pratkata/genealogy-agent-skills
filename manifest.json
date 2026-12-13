@@ -294,8 +294,8 @@
       "bytes": 12076
     },
     "skills/genealogy-locality-research/SKILL.md": {
-      "sha256": "2a6a2801fd8556922169f69fd0b9ccce7cca517143b1a642de829645c23217ec",
-      "bytes": 3992
+      "sha256": "648a6f333d767df88c8b88a58a96c3f02c7c14a186a549350f09d43348545a00",
+      "bytes": 6576
     },
     "skills/genealogy-locality-research/agents/openai.yaml": {
       "sha256": "084b996268444aa3d75d1c457dce988469f1aeafb72dc6a1a227a5bdf2dcfb14",
@@ -314,8 +314,8 @@
       "bytes": 819
     },
     "skills/genealogy-mode/assets/case.schema.json": {
-      "sha256": "3011da742c4a4eb6664e1f1a083abd97d34580c974eaa4b4135406d6d7879802",
-      "bytes": 35028
+      "sha256": "a2d1ed942d6dd4d76ffb613de839cfd44c942aa9d17d8cb652f00032cc324cb8",
+      "bytes": 37684
     },
     "skills/genealogy-mode/assets/gps-review-template.json": {
       "sha256": "e7ebf83576869e44838348d442337d722a628d4e1278338a620722e1b9383e16",
@@ -366,16 +366,16 @@
       "bytes": 2800
     },
     "skills/genealogy-mode/references/tool-contracts.md": {
-      "sha256": "e436fed9c6eb08dcf582a3430d24a1d798936e9fce02085b1eefc64646b9c0e2",
-      "bytes": 7900
+      "sha256": "0a514b682dac70e67e51886b25e1a8d8b72463868b28e2dad0fa2348075a14a1",
+      "bytes": 8373
     },
     "skills/genealogy-mode/scripts/case_tools.py": {
       "sha256": "f9f6da2b354b299d3a45f7da118c157e41f357af0c7494e1af70a3b756001353",
       "bytes": 12437
     },
     "skills/genealogy-mode/scripts/gedcom_tools.py": {
-      "sha256": "bcfeaa06e4c3e419e338c317630127fbdd5d5ca78696fe263df3c920f666e18c",
-      "bytes": 42149
+      "sha256": "298e90a527415cea47f2a3effdffc1affa58042deae73060c36bd739296f4c3b",
+      "bytes": 46090
     },
     "skills/genealogy-mode/scripts/gps_review.py": {
       "sha256": "c98e7d0b712de61fb168694d0071ba5cce30709e5a16bc1c5442b7eb6e832360",
@@ -442,8 +442,8 @@
       "bytes": 4092
     },
     "skills/genealogy-origin-source-discovery/assets/countries/CA.json": {
-      "sha256": "b9fdd6e7300da4894d220c2d0cf3415335cb75669e765a3ad3507add7e9e927a",
-      "bytes": 3541
+      "sha256": "fe1c4c07d9685d9a77e8b6ce6f7ce450bb3eb8233628a5f2b405c24e32bbde43",
+      "bytes": 6533
     },
     "skills/genealogy-origin-source-discovery/assets/countries/DE.json": {
       "sha256": "0f0c3267aa9257c986f4a186d527491f6d60b3dea339b8561fedd84a6a0e1863",
@@ -458,16 +458,16 @@
       "bytes": 3478
     },
     "skills/genealogy-origin-source-discovery/assets/countries/GB.json": {
-      "sha256": "2bd57d0f6134d0bfef2e85b0f910342675200bb2c5a082803e699475bce09aea",
-      "bytes": 4867
+      "sha256": "5118b8899aaa6a0e8822adbe1a0ee422094e5b9b6a51f7f3f819d07462847cf9",
+      "bytes": 8644
     },
     "skills/genealogy-origin-source-discovery/assets/countries/IE.json": {
-      "sha256": "866fa97186188def1c5afee81ef3c46dd142c2c965f1dbbcf2c57c8a67fcb6b8",
-      "bytes": 3811
+      "sha256": "0cb5e69061d2a46226d920175894ab2ae3c391b345a34e4b1eb85781e50dd424",
+      "bytes": 6886
     },
     "skills/genealogy-origin-source-discovery/assets/countries/IN.json": {
-      "sha256": "ea544d70c19725942d798ec8148f4139328e2850cfb8a2fe9c5282b75284daf0",
-      "bytes": 3691
+      "sha256": "bd6f841d976fc0c5f093de28c8020ab2316c4b5884d83411214758d0b58c3dcc",
+      "bytes": 7030
     },
     "skills/genealogy-origin-source-discovery/assets/countries/IT.json": {
       "sha256": "d2a935ee0fe69f935629067f2725404202b2a9acbc520c31deae95e9f67f53f5",
@@ -486,8 +486,8 @@
       "bytes": 6723
     },
     "skills/genealogy-origin-source-discovery/assets/countries/US.json": {
-      "sha256": "db1caf4edc0da041fb6068c8fa58a67a5056583ebbfff752444ac273e007e5a1",
-      "bytes": 3489
+      "sha256": "6f54fc044e4be3a4b149d7d3288c4508aa7458b0dbcd85d1d2e1e9ef3796dbc1",
+      "bytes": 7341
     },
     "skills/genealogy-origin-source-discovery/assets/countries/index.json": {
       "sha256": "cb73921ecdc48ee900da882a044645dea9d5558ca3f0519af3b9a317be5af2e3",
@@ -638,8 +638,8 @@
       "bytes": 306
     },
     "skills/genealogy-research-planner/SKILL.md": {
-      "sha256": "c4be00169aac8fc39bb1dd889949efd492980469d77055f63c30d6499340498d",
-      "bytes": 5486
+      "sha256": "8e8ebcffac2fe4635757f3228c3aa611aa03a57a2be5ee19c62a64aafa9e251f",
+      "bytes": 7237
     },
     "skills/genealogy-research-planner/agents/openai.yaml": {
       "sha256": "d4000375cca0cfa65ac2d3bf3f844b1f6ac587c1e8c09e21d331b29672c63ca3",
@@ -726,8 +726,8 @@
       "bytes": 9814
     },
     "tests/check_gedcom_export.py": {
-      "sha256": "a2e0435046445ba2e35bc62e657d1ecc023bfba771f7e2af19ec55995ba9a343",
-      "bytes": 7905
+      "sha256": "ce53799f822b5536b43d5bdedc2ef67f47a5260de49d5befc8ddc047619e576f",
+      "bytes": 12610
     },
     "tests/check_gps_countries.py": {
       "sha256": "63cb3f984f8dc6471ebc1baca5091e43619020b9b2fb7aa6d25579aced2d80d6",

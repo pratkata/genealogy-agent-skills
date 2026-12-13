@@ -13,13 +13,17 @@
     "en"
   ],
   "starter_status": "seed_only",
-  "last_reviewed": "2026-10-17",
+  "last_reviewed": "2026-12-13",
   "search_terms": [
     "county clerk",
+    "township",
     "state archives",
     "vital records",
     "probate court",
-    "county history"
+    "county history",
+    "land patent",
+    "BIA agency",
+    "Dawes Rolls"
   ],
   "first_steps": [
     "Resolve the state, county and local jurisdiction for the event date.",
@@ -27,8 +31,8 @@
     "Use NARA for relevant federal records and research guidance."
   ],
   "jurisdiction_questions": [
-    "Was this place in a different county, territory or jurisdiction?",
-    "Which religious, tribal or community institution generated the relevant record? Identify this from evidence."
+    "Was this place in a different county, territory or jurisdiction at the event date (including county splits)?",
+    "Which religious, sovereign tribal nation, BIA agency or community institution generated the relevant record? Identify this from evidence."
   ],
   "query_templates": [
     "{place} {region} county clerk archives vital records {period}",
@@ -78,6 +82,88 @@
       },
       "service_notice": null,
       "fallback": "Follow the institution’s official directory or contact page; record inaccessible separately from no match."
+    },
+    {
+      "id": "US-CHRONICLING-AMERICA",
+      "name": "Library of Congress - Chronicling America",
+      "kind": "digital_library",
+      "url": "https://chroniclingamerica.loc.gov/",
+      "purpose": "Search historic U.S. newspapers for obituaries, marriage notices and local reporting.",
+      "record_families": [
+        "press"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public access to digitized newspapers listed in the catalogue.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://chroniclingamerica.loc.gov/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Consult state library newspaper portals if the target county is not digitized here."
+    },
+    {
+      "id": "US-BLM-GLO",
+      "name": "BLM General Land Office Records",
+      "kind": "catalogue",
+      "url": "https://glorecords.blm.gov/",
+      "purpose": "Search federal land patents, survey plats and tract books for public land states.",
+      "record_families": [
+        "legal"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free online access to federal land patent images and legal descriptions.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://glorecords.blm.gov/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "For state-land states, check state archives or county deed books."
+    },
+    {
+      "id": "US-VA-NGL",
+      "name": "VA Nationwide Gravesite Locator",
+      "kind": "catalogue",
+      "url": "https://gravelocator.cem.va.gov/",
+      "purpose": "Locate burial sites of veterans and family members in VA national, state and selected private cemeteries.",
+      "record_families": [
+        "military"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free official search portal maintained by the U.S. Department of Veterans Affairs.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://gravelocator.cem.va.gov/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Follow NARA military service and pension finding aids when burial is in a private cemetery not listed."
+    },
+    {
+      "id": "US-BIA-TRACING",
+      "name": "Bureau of Indian Affairs - Tracing Ancestry Guide",
+      "kind": "guide",
+      "url": "https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-ancestry",
+      "purpose": "Identify BIA agency records, tribal census rolls, allotments and school/hospital custody paths.",
+      "record_families": [
+        "institutional",
+        "household",
+        "legal"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free official guide; underlying records are held at NARA regional branches and sovereign tribal offices.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-ancestry",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Check sovereign tribal nation enrollment offices and NARA Native American resources."
     }
   ],
   "limits": [

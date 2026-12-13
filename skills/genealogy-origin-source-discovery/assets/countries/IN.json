@@ -12,9 +12,16 @@
     "hi"
   ],
   "starter_status": "seed_only",
-  "last_reviewed": "2026-10-17",
+  "last_reviewed": "2026-12-13",
   "search_terms": [
     "state archives",
+    "presidency",
+    "princely state",
+    "collectorate",
+    "tehsil",
+    "taluk",
+    "mandal",
+    "mauza",
     "district records",
     "registration office",
     "Abhilekh Patal"
@@ -26,8 +33,8 @@
   ],
   "jurisdiction_questions": [
     "Which local language and script are needed? The language list is a starter, not an exhaustive list.",
-    "Did the event occur under a princely state, colonial administration or another jurisdiction?",
-    "Does evidence justify a search in another present-day country or a former administering country?"
+    "Did the event occur under a pre-1947 Presidency, Princely State, or later modern State/UT reorganization, and what was the District (Zila), Collectorate, Tehsil/Taluk/Mandal, and Revenue Village (Mauza)?",
+    "Which colonial ecclesiastical parish, temple/pilgrimage register (Panda/Bhat), or community repository holds relevant records, or does evidence justify searching a former administering country?"
   ],
   "query_templates": [
     "{place} {region} state archives district records {period}",
@@ -77,6 +84,74 @@
       },
       "service_notice": null,
       "fallback": "Follow the institution’s official directory or contact page; record inaccessible separately from no match."
+    },
+    {
+      "id": "IN-FIBIS",
+      "name": "Families in British India Society (FIBIS)",
+      "kind": "directory",
+      "url": "https://www.fibis.org/",
+      "purpose": "Search free transcribed indexes of East India Company and British India civil, ecclesiastical, cemetery and military sources.",
+      "record_families": [
+        "civil",
+        "religious",
+        "military",
+        "institutional"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public search database and FibiWiki; treat transcriptions as derivative leads to original India Office or Indian archive images.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.fibis.org/",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Check underlying IOR shelfmarks at the British Library or state archives in India."
+    },
+    {
+      "id": "IN-BL-IOR",
+      "name": "British Library - India Office Records Guide",
+      "kind": "guide",
+      "url": "https://www.bl.uk/collection-guides/india-office-records",
+      "purpose": "Identify East India Company and India Office civil, ecclesiastical, pension and military service finding aids.",
+      "record_families": [
+        "civil",
+        "religious",
+        "military",
+        "institutional"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free official collection guide; verify current online catalogue availability on the British Library site.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://www.bl.uk/collection-guides/india-office-records",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Use published India Office Library catalogues and FamilySearch India microfilm holdings."
+    },
+    {
+      "id": "IN-DLI-IA",
+      "name": "Digital Library of India (Internet Archive)",
+      "kind": "digital_library",
+      "url": "https://archive.org/details/digitallibraryindia",
+      "purpose": "Search digitized historical Indian district gazetteers, directories, land manuals and community histories.",
+      "record_families": [
+        "press",
+        "institutional",
+        "legal"
+      ],
+      "coverage_status": "not_assessed_for_person",
+      "access": "Free public access to public-domain digitized volumes.",
+      "verification": {
+        "checked_on": "2026-12-13",
+        "method": "official_page",
+        "evidence_url": "https://archive.org/details/digitallibraryindia",
+        "scope": "Official portal entry point; collection coverage and live transactions not tested."
+      },
+      "service_notice": null,
+      "fallback": "Consult State Central Libraries and district collectorate record rooms."
     }
   ],
   "limits": [

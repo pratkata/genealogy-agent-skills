@@ -557,7 +557,7 @@ def gedcom_date(value):
     return f'({literal})' if literal else None
 
 
-def export_case(case, include=REVIEWED):
+def export_case(case, include=REVIEWED, include_living_private=False, redact_unknown=False):
     """GEDCOM 5.5.1 text and a loss report for the claims whose status is in `include`."""
     errors = validate_case(case, gps=case.get('schema_version') in ('1.1', '1.2'))
     if errors:
@@ -571,6 +571,31 @@ def export_case(case, include=REVIEWED):
     conclusions = {c['id']: c for c in case['conclusions']}
     loss = {'conclusions_by_status': {}, 'relationship_types': {}, 'predicates': {}, 'unlinked_mentions': 0}
     assumed_roles = []
+    ai_draft_warnings = []
+    seen_ai_warnings = set()
+
+    def is_explicitly_living(person):
+        return person.get('life_status') == 'living' or person.get('is_living') is True
+
+    def is_redacted(person):
+        if include_living_private:
+            return False
+        if person.get('consent_recorded') is True:
+            return False
+        if is_explicitly_living(person):
+            return True
+        if redact_unknown and person.get('life_status') != 'deceased':
+            return True
+        return False
+
+    def is_unverified_ai_draft(row):
+        return isinstance(row, dict) and row.get('is_ai_draft') is True and row.get('human_verified') is not True
+
+    def warn_ai_draft(kind, rid, detail):
+        key = (kind, rid)
+        if key not in seen_ai_warnings:
+            seen_ai_warnings.add(key)
+            ai_draft_warnings.append({'id': rid, 'kind': kind, 'detail': detail})
 
     def count(bucket, key):
         loss[bucket][key] = loss[bucket].get(key, 0) + 1
@@ -624,6 +649,8 @@ def export_case(case, include=REVIEWED):
     for family in families.values():
         included |= set(family['spouses']) | set(family['children'])
     included = sorted(p for p in included if p in persons)
+    redacted_ids = [pid for pid in included if is_redacted(persons[pid])]
+    redacted_set = set(redacted_ids)
     ixref = {pid: f'@I{n}@' for n, pid in enumerate(included, 1)}
     used_sources = []
 
@@ -658,7 +685,14 @@ def export_case(case, include=REVIEWED):
             out += gedcom_lines(2, 'PLAC', where)
         if isinstance(value, str) and tag != 'OCCU' and value:
             out += gedcom_lines(2, 'NOTE', value)
-        return out + cite(2, obs) + status_note(2, con)
+        out += cite(2, obs) + status_note(2, con)
+        if is_unverified_ai_draft(obs):
+            out += gedcom_lines(2, 'NOTE', 'AI-generated draft; human verification required before treating as proof.')
+            warn_ai_draft('observation', obs['id'], 'Unverified AI draft exported with disclosure note.')
+        if is_unverified_ai_draft(con):
+            out += gedcom_lines(2, 'NOTE', 'Conclusion is an unverified AI draft; human verification required.')
+            warn_ai_draft('conclusion', con['id'], 'Unverified AI draft conclusion exported with disclosure note.')
+        return out
 
     reviewed_obs = {oid for c in case['conclusions'] if c['status'] in include for oid in c['observation_ids']}
 
@@ -681,17 +715,22 @@ def export_case(case, include=REVIEWED):
     for n, family in enumerate(ordered, 1):
         fxref[id(family)] = f'@F{n}@'
     for pid in included:
-        out += gedcom_lines(0, 'INDI', xref=ixref[pid]) + gedcom_lines(1, 'NAME', persons[pid]['label'])
-        sex = sex_of(pid)
-        if sex:
-            out += gedcom_lines(1, 'SEX', sex)
-        for tag, obs, con in facts.get(pid, []):
-            out += fact_lines(tag, obs, con)
+        if pid in redacted_set:
+            out += gedcom_lines(0, 'INDI', xref=ixref[pid]) + gedcom_lines(1, 'NAME', 'Living Individual (Private)')
+            out += gedcom_lines(1, 'NOTE', 'Redacted living individual (no consent_recorded).')
+        else:
+            out += gedcom_lines(0, 'INDI', xref=ixref[pid]) + gedcom_lines(1, 'NAME', persons[pid]['label'])
+            sex = sex_of(pid)
+            if sex:
+                out += gedcom_lines(1, 'SEX', sex)
+            for tag, obs, con in facts.get(pid, []):
+                out += fact_lines(tag, obs, con)
         for family in ordered:
             if pid in family['children']:
                 out += gedcom_lines(1, 'FAMC', fxref[id(family)])
             if pid in family['spouses']:
                 out += gedcom_lines(1, 'FAMS', fxref[id(family)])
+    emitted_family_facts = 0
     for family in ordered:
         out += gedcom_lines(0, 'FAM', xref=fxref[id(family)])
         slots = {}
@@ -710,16 +749,27 @@ def export_case(case, include=REVIEWED):
                 out += gedcom_lines(1, role, ixref[slots[role]])
         for child in family['children']:
             out += gedcom_lines(1, 'CHIL', ixref[child])
-        for tag, obs, con in family['facts']:
-            out += fact_lines(tag, obs, con)
+        if any(pid in redacted_set for pid in family['spouses']):
+            if family['facts']:
+                out += gedcom_lines(1, 'NOTE', 'Family event details omitted to protect a redacted living individual.')
+        else:
+            for tag, obs, con in family['facts']:
+                out += fact_lines(tag, obs, con)
+                emitted_family_facts += 1
         seen = set()
         for con in family['cons']:
             for oid in con['observation_ids'] if con else []:
                 if oid not in seen:
                     seen.add(oid)
                     out += cite(1, observations[oid])
+                    if is_unverified_ai_draft(observations[oid]):
+                        out += gedcom_lines(1, 'NOTE', 'AI-generated draft observation; human verification required.')
+                        warn_ai_draft('observation', oid, 'Unverified AI draft exported with disclosure note.')
         for con in {c['id']: c for c in family['cons'] if c}.values():
             out += status_note(1, con)
+            if is_unverified_ai_draft(con):
+                out += gedcom_lines(1, 'NOTE', 'Conclusion is an unverified AI draft; human verification required.')
+                warn_ai_draft('conclusion', con['id'], 'Unverified AI draft conclusion exported with disclosure note.')
     for n, source_id in enumerate(used_sources, 1):
         source = sources[source_id]
         out += gedcom_lines(0, 'SOUR', xref=f'@S{n}@') + gedcom_lines(1, 'TITL', source['title'])
@@ -727,14 +777,22 @@ def export_case(case, include=REVIEWED):
         if where:
             out += gedcom_lines(1, 'PUBL', where)
         out += gedcom_lines(1, 'NOTE', f"Source type: {source['source_type']}.")
+        if is_unverified_ai_draft(source):
+            out += gedcom_lines(1, 'NOTE', 'AI-generated draft source; human verification required.')
+            warn_ai_draft('source', source_id, 'Unverified AI draft source exported with disclosure note.')
     out.append('0 TRLR')
+    emitted_person_facts = sum(len(facts.get(pid, [])) for pid in included if pid not in redacted_set)
     report = {'case_id': case['case_id'], 'gedcom_version': '5.5.1', 'included_statuses': list(include),
               'exported': {'individuals': len(included), 'families': len(ordered),
-                           'facts': sum(len(v) for v in facts.values()) + sum(len(f['facts']) for f in ordered),
+                           'facts': emitted_person_facts + emitted_family_facts,
                            'sources': len(used_sources)},
               'not_exported': loss, 'always_lost': ALWAYS_LOST, 'assumed_roles': assumed_roles,
               'check_before_sharing': [pid for pid in included if persons[pid].get('life_status') != 'deceased'],
-              'note': 'Private artifact. People not known to be deceased are listed in check_before_sharing.'}
+              'redacted_living': redacted_ids,
+              'include_living_private': bool(include_living_private),
+              'redact_unknown': bool(redact_unknown),
+              'ai_draft_warnings': ai_draft_warnings,
+              'note': 'Private artifact. Living individuals without consent_recorded are redacted by default; people not known to be deceased are listed in check_before_sharing.'}
     return '\n'.join(out) + '\n', report
 
 
@@ -757,11 +815,20 @@ def main(argv=None):
     exp.add_argument('--report', help='loss report path (default: OUT.loss.json)')
     exp.add_argument('--include', action='append', choices=['provisional'],
                      help='also export provisional claims (marked as such); off by default')
+    exp.add_argument('--include-living-private', action='store_true',
+                     help='export living individuals without redaction for private local backup only; off by default')
+    exp.add_argument('--redact-unknown', action='store_true',
+                     help='also redact individuals whose life_status is unknown (recommended before sharing)')
     args = parser.parse_args(argv)
     try:
         if args.command == 'export':
             case = json.loads(Path(args.file).read_text(encoding='utf-8'))
-            text, report = export_case(case, REVIEWED + tuple(args.include or ()))
+            text, report = export_case(
+                case,
+                REVIEWED + tuple(args.include or ()),
+                include_living_private=args.include_living_private,
+                redact_unknown=args.redact_unknown,
+            )
             out = Path(args.out)
             report_path = Path(args.report) if args.report else out.with_name(out.name + '.loss.json')
             for target in (out, report_path):
