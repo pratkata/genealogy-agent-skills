@@ -314,8 +314,8 @@
       "bytes": 819
     },
     "skills/genealogy-mode/assets/case.schema.json": {
-      "sha256": "a2d1ed942d6dd4d76ffb613de839cfd44c942aa9d17d8cb652f00032cc324cb8",
-      "bytes": 37684
+      "sha256": "9aac5c5408bb75845f06171201b7e2821dfc23aa43a582ea209a1ca05dc8884b",
+      "bytes": 38511
     },
     "skills/genealogy-mode/assets/gps-review-template.json": {
       "sha256": "e7ebf83576869e44838348d442337d722a628d4e1278338a620722e1b9383e16",
@@ -598,16 +598,16 @@
       "bytes": 314
     },
     "skills/genealogy-reporting/SKILL.md": {
-      "sha256": "7c279ce48a3ebc355614a69866d3f66c7ae78f75a22fd92fc8156113ce6b7842",
-      "bytes": 5419
+      "sha256": "f8a325dd569365b7a16c9768237cdfd09f63929c16e98f9175f46e74042f5b1a",
+      "bytes": 7180
     },
     "skills/genealogy-reporting/agents/openai.yaml": {
       "sha256": "9fd2b244ed60a90fad2bcd73e78b0be1bdc26610d4bbdb5b8b1193a5262666cf",
       "bytes": 287
     },
     "skills/genealogy-reporting/assets/research-report-template.md": {
-      "sha256": "da9adf1b9b2db8cecd2c7c0716fa0038daf4ec9b870be3cab5ee35107277bb0f",
-      "bytes": 1193
+      "sha256": "42fa52144ad73cf2712012bbdaa00b2ac47d91b2f2382a5c1dab553f047b85ed",
+      "bytes": 1699
     },
     "skills/genealogy-repository-discovery/SKILL.md": {
       "sha256": "7e1301ee85b6849d8b62871f04e79311f706d65b314e46ae4e0cdde6ead0073e",
