@@ -23,7 +23,13 @@ Record sources actually consulted, exact coverage of unsuccessful searches, gaps
 
 ## Sources
 
-Include creator, title/type, event/record dates, repository/collection, reference code, volume/page/entry or image, URL and access date where applicable. Attribute derivatives and identify the source actually seen.
+Include creator, title/type, event/record dates, repository/collection, reference code, volume/page/entry or image, URL and access date where applicable. Attribute derivatives and identify the source actually seen. Never use `ibid.` or two-letter USPS state abbreviations.
+
+- **Selected citation style (`ee` | `cmos` | `nehgr` | `ngsq` | `tag`)**: Format every footnote consistently per the target style (`citation_key` / `[hereafter ...]` for NEHGR; 3-letter periodless months and `vol:page` without `population schedule` for NGSQ; root-domain-only URL for TAG).
+
+### Key to Short Citations (NEHGR / Register exports)
+
+- List `citation_key` alphabetically with its full bibliographic expansion when exporting for NEHGR.
 
 ## Next steps and handoff
 

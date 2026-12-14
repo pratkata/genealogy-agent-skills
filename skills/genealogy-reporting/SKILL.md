@@ -58,3 +58,14 @@ Write a short biography distinguishing the person’s documented occupation from
 ## v1.4 finding labels
 
 Report three useful distinctions plainly: the source states X; the assessed evidence supports X within the stated scope (`source_supported`); a current full review supports X (`supported`). Do not describe all unreviewed findings as mere guesses, or imply that source-supported means fully proved. Preserve known limits and conflicts close to the claim. Use generated private fact files/tree notes from the canonical case instead of manually copying findings into parallel editable files.
+
+## Scholarly Journal Citation Profiles
+
+When exporting a report for journal publication or using structured `citation` objects from `case.schema.json` (`target_style`, `citation_key`, `short_title`, `style_variants`), format notes consistently for the selected authority and never emit `ibid.` or two-letter USPS postal codes:
+
+- **Evidence Explained (4th ed., 2024)**: Semicolon-delimited layers (`; citing ...`), full `https://` URLs with access dates, traditional non-ZIP U.S. state abbreviations.
+- **Chicago Manual of Style (18th ed., 2024)**: Notes-and-bibliography convention underlying the journal styles, with short author-title subsequent notes and optional bibliography entries.
+- **NEHGR (`sample-stylesheet.pdf`)**: Register typography and 5-letter month/state rule in notes (`March`–`July`, `Idaho`, `Iowa`, `Maine`, `Ohio`, `Texas`, `Utah`, `Alaska`, `Hawaii` in full; `Jan.`, `Sept.`, `Mass.`, `Conn.` abbreviated); append `[hereafter Short Title]` on first citation and compile an alphabetical **Key to Short Citations** section.
+- **NGSQ (Rev. Dec 2025)**: Three-letter periodless months in notes (`Jan`, `Feb`, `Sep`), traditional U.S. state/county abbreviations (`N.C.`, `Vt.`), non-U.S. places spelled out in full in all notes, `volume:page` without `vol.`/`p.`, `www.` URLs without `https://` (or FamilySearch `Image Group Number (IGN)` without URL), omit `population schedule`, omit Ancestry collection titles in positive citations (keep in negative searches), join multi-source notes with `Also,`, and make table/chart citations self-contained.
+- **TAG**: CMOS notes style with descriptive website path and root domain only in Roman type (`familysearch.org`, `ancestry.com`, `fold3.com`); never cite unsourced online pedigree trees.
+

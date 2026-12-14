@@ -518,6 +518,39 @@
         "text": {
           "type": "string",
           "minLength": 1
+        },
+        "citation_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "short_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_style": {
+          "type": "string",
+          "enum": [
+            "ee",
+            "cmos",
+            "nehgr",
+            "ngsq",
+            "tag"
+          ]
+        },
+        "style_variants": {
+          "type": "object",
+          "properties": {
+            "ee": { "type": "string" },
+            "cmos": { "type": "string" },
+            "nehgr": { "type": "string" },
+            "ngsq": { "type": "string" },
+            "tag": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "structured": {
+          "type": "object",
+          "additionalProperties": true
         }
       },
       "required": [
